@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="timesheet_app_employee" model="res.groups">
+        <field name="name">Timesheet App: Employee</field>
+    </record>
+
+    <record id="timesheet_app_director" model="res.groups">
+        <field name="name">Timesheet App: Director</field>
+    </record>
+    <record id="timesheet_app_ba" model="res.groups">
+        <field name="name">Role: Business Analyst</field>
+    </record>
+</odoo>

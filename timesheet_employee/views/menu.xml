@@ -1,0 +1,135 @@
+<?xml version="1.0" encoding="utf-8"?>
+
+<odoo>
+    <record id="action_project_employee" model="ir.actions.act_window">
+        <field name="name">Project</field>
+        <field name="res_model">project.employee</field>
+        <field name="view_mode">list,kanban,form</field>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Define Your Project Data Here
+            </p>
+        </field>
+
+    </record>
+
+    <record id="action_timesheet_employee" model="ir.actions.act_window">
+        <field name="name">Timesheet</field>
+        <field name="res_model">timesheet.employee</field>
+        <field name="view_mode">kanban,list,calendar,form</field>
+        <field name="search_view_id" ref="timesheet_employee.timesheet_employee_search_view"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Define Your Timesheet
+            </p>
+        </field>
+    </record>
+
+    <record id="action_dolist_employee" model="ir.actions.act_window">
+        <field name="name">To-Do</field>
+        <field name="res_model">dolist.employee</field>
+        <field name="view_mode">kanban,list,form</field>
+        <field name="search_view_id"
+               ref="timesheet_employee.dolist_employee_search"/>
+        <field name="help" type="html">
+            <p class="o_view_nocontent_smiling_face">
+                Define your To Do activity
+            </p>
+        </field>
+    </record>
+    
+    <record id="action_project_stage" model="ir.actions.act_window">
+        <field name="name">Project Stage</field>
+        <field name="res_model">project.stage</field>
+        <field name="view_mode">list,form</field>
+    </record>
+
+    <record id="action_stage_time" model="ir.actions.act_window">
+        <field name="name">Stage Time</field>
+        <field name="res_model">dolist.time</field>
+        <field name="view_mode">list,form</field>
+    </record>
+    
+    <record id="action_timesheet_report" model="ir.actions.act_window">
+        <field name="name">Timesheet Report</field>
+        <field name="res_model">timesheet.report</field>
+        <field name="view_mode">kanban,form</field>
+        <field name="help" type="html">
+            <p>
+                This is your report history
+            </p>
+        </field>
+    </record>
+
+    <record id="action_requirement_business_analyst" model="ir.actions.act_window">
+        <field name="name">Business Requirement</field>
+        <field name="res_model">requirement.business.analyst</field>
+        <field name="view_mode">kanban,list,calendar,form</field>
+        <field name="help" type="html">
+            <p>
+                Define Business Requrement 
+            </p>
+        </field>
+    </record>
+
+    <menuitem
+        id="timesheet_app_root_menu"
+        name="Timesheet App"
+        sequence="10"
+    />
+    <menuitem
+        id="timesheet_app_project_menu"
+        name="Project"
+        action="action_project_employee"
+        parent="timesheet_app_root_menu"
+        groups="timesheet_employee.timesheet_app_director"
+        sequence="1"
+    />
+    <menuitem
+        id="timesheet_employee_menu"
+        name="Timesheet"
+        action="action_timesheet_employee"
+        parent="timesheet_app_root_menu"
+        sequence="30"
+    />
+    <menuitem
+        id="project_menu_configuration"
+        name="Configuration"
+        parent="timesheet_app_root_menu"
+        sequence="100"
+        />   
+    <menuitem
+        id="timesheet_dolist_menu"
+        name="Do-List"
+        action="action_dolist_employee"
+        parent="timesheet_app_root_menu"
+        sequence="20"
+    />
+    <menuitem
+        id="project_stage_menu"
+        name="Project Stages"
+        parent="project_menu_configuration"
+        action="action_project_stage"
+        groups="timesheet_employee.timesheet_app_employee"
+        />
+    <menuitem
+        id="project_stage_time"
+        name="To-do Stage"
+        parent="project_menu_configuration"
+        action="action_stage_time"
+    />
+    <menuitem
+        id="my_project_report"
+        name="My Report"
+        parent="timesheet_app_root_menu"
+        action="action_timesheet_report"
+        sequence="70"
+    />
+    <menuitem
+        id="business_requirement"
+        name="Requirement"
+        parent="timesheet_app_root_menu"
+        action="action_requirement_business_analyst"
+        sequence="60"
+        groups="timesheet_employee.timesheet_app_director,timesheet_employee.timesheet_app_ba"/>
+</odoo>

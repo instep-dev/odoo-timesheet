@@ -1,0 +1,16 @@
+id,name,model_id:id,group_id:id,perm_read,perm_write,perm_create,perm_unlink
+access_timesheet_employee_director,timesheet.employee,model_timesheet_employee,timesheet_employee.timesheet_app_director,1,1,1,1
+access_timesheet_employee_employee,timesheet.employee,model_timesheet_employee,timesheet_employee.timesheet_app_employee,1,1,1,1
+access_project_employee_director,project.employee,model_project_employee,timesheet_employee.timesheet_app_director,1,1,1,1
+access_project_employee_employee,project.employee,model_project_employee,timesheet_employee.timesheet_app_employee,1,0,0,0
+access_tag_project,tag.project,model_tag_project,,1,1,1,1
+access_project_stage_director,project.stage,model_project_stage,timesheet_employee.timesheet_app_director,1,1,1,1
+access_project_stage_employee,project.stage,model_project_stage,timesheet_employee.timesheet_app_employee,1,0,0,0
+access_dolist_employee_director,dolist.employee,model_dolist_employee,timesheet_employee.timesheet_app_director,1,1,1,1
+access_dolist_employee_employee,dolist.employee,model_dolist_employee,timesheet_employee.timesheet_app_employee,1,1,1,1
+access_dolist_time,dolist.time,model_dolist_time,,1,1,1,1
+access_timesheet_report_director,timesheet.report,model_timesheet_report,timesheet_employee.timesheet_app_director,1,1,1,1
+access_timesheet_report_employee,timesheet.report,model_timesheet_report,timesheet_employee.timesheet_app_employee,1,1,1,1
+access_timesheet_task_report,timesheet.task.report,model_timesheet_task_report,,1,1,1,1
+access_requirement_business_analyst_director,requirement.business.analyst,model_requirement_business_analyst,timesheet_employee.timesheet_app_director,1,1,1,1
+acccess_requirement_business_analyst_ba,requirement.business.analyst,model_requirement_business_analyst,timesheet_employee.timesheet_app_ba,1,1,1,1

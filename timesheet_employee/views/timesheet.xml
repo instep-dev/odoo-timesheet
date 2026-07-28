@@ -1,0 +1,127 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="timesheet_employee_view_list" model="ir.ui.view">
+        <field name="name">timesheet.employee.view.list</field>
+        <field name="model">timesheet.employee</field>
+        <field name="arch" type="xml">
+            <list string="Timesheet Employee Data">
+                <field name="attendance_date"/>
+                <field name="project_id"/>
+                <field name="task_id"/>
+                <field name="description"/>
+                <field name="user_id" widget="many2one_avatar_user"/>
+                <field name="time_spent"
+                       widget="float_time"
+                       sum="Total Hours"/>
+            </list>
+        </field>
+    </record>
+    
+    <record id='timesheet_employee_view_kanban' model="ir.ui.view">
+        <field name="name">timesheet.employee.view.kanban</field>
+        <field name="model">timesheet.employee</field>
+        <field name="arch" type="xml">
+            <kanban>
+                <field name="attendance_date"/>
+                <field name="project_id"/>
+                <field name="task_id"/>
+                <field name="time_spent" widget="float_time"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="oe_kanban_view_kanban">
+                           <div class="d-flex justify-content-between">
+                                <div>
+                                    <strong>
+                                        <field name="project_id"/>
+                                    </strong>
+                                </div>
+                                <div>
+                                    <field name="time_spent" widget="float_time"/>
+                                </div>
+                           </div>
+
+                           <div class="mt-1"> 
+                                <field name="task_id"/>
+                           </div>
+                           <div class="text-muted mt-2 d-flex justify-content-between" >
+                                
+                                <div>
+                                    <i class="fa fa-calendar"/>
+                                    <span class="ms-1">
+                                        <field name="attendance_date"/>
+                                    </span>
+                                </div>
+                                
+                                <div>
+                                    <field name="user_id" widget="many2one_avatar_user"/>
+                                </div>
+                           </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+    <record id="timesheet_employee_view_calender" model="ir.ui.view">
+        <field name="name">timesheet.employee.view.calender</field>
+        <field name="model">timesheet.employee</field>
+        <field name="arch" type="xml">
+            <calendar
+                string="Timesheet Employee"
+                date_start="attendance_date"
+                color="project_id"
+                quick_create="false"
+                event_open_popup="true">
+
+                <field name="project_id"/>
+                <field name="task_id"/>
+                <field name="time_spent"/>
+                <field name="user_id"/>
+            </calendar>
+        </field>
+    </record>
+    <record id="timesheet_employee_view_form" model="ir.ui.view">
+        <field name="name">timesheet.employee.view.form</field>
+        <field name="model">timesheet.employee</field>
+        <field name="arch" type="xml">
+            <form string="">
+                <sheet>
+                    <field name="can_edit" invisible="1"/>
+                    <group>
+                        <group>
+                            <field name="attendance_date" readonly="not can_edit"/>
+                            <field name="time_spent" readonly="not can_edit"/>
+                            <field name="description" readonly="not can_edit"/>
+                        </group>
+                        <group>
+                            <field name="project_id" readonly="not can_edit"/>
+                            <field name="task_id" readonly="not project_id"/>
+                        </group>
+                    </group>
+                </sheet>
+                <chatter>
+                    <field name="message_follower_ids" widget="mail_followers"/>
+                    <field name="message_ids" widget="mail_thread"/>
+                    <field name="activity_ids" widget="mail_activity"/>
+                </chatter> 
+            </form>
+        </field> 
+    </record>
+    <record id="timesheet_employee_search_view" model="ir.ui.view">
+        <field name="name">timesheet.employee.search.view</field>
+        <field name="model">timesheet.employee</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="project_id"/>
+                <field name="task_id"/>
+
+                <filter
+                    string="My Timesheet"
+                    name="my_timesheet"
+                    domain="[('user_id','=',uid)]"
+                />
+            </search>
+        </field>
+    </record>
+</odoo>

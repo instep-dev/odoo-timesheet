@@ -1,0 +1,85 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+
+    <record id="rule_dolist_employees" model="ir.rule">
+        <field name="name">Employee Only Own Task</field>
+        <field name="model_id" ref="model_dolist_employee"/>
+        <field name="domain_force">
+            [('user_id','=',user.id)]
+        </field>
+
+        <field name="groups"
+               eval="[(4,ref('timesheet_employee.timesheet_app_employee'))]"
+        />
+
+    </record>
+
+    <record id="rule_dolist_director" model="ir.rule">
+        <field name="name">Director All Task</field>
+        <field name="model_id" ref="model_dolist_employee"/>
+        <field name="domain_force">[(1,'=',1)]</field>
+        <field name="groups"
+            eval="[(4,ref('timesheet_employee.timesheet_app_director'))]"/>
+
+    </record>
+
+    <record id="rule_timesheet_employee" model="ir.rule">
+        <field name="name">Employee Only Own Task</field>
+        <field name="model_id" ref="model_timesheet_employee"/>
+        <field name="domain_force">
+            [('user_id','=',user.id)]
+        </field>
+        <field name="groups"
+               eval="[(4,ref('timesheet_employee.timesheet_app_employee'))]"/>
+    </record>
+
+    <record id="rule_timesheet_director" model="ir.rule">
+        <field name="name">Director All Timesheet</field>
+        <field name="model_id" ref="model_timesheet_employee"/>
+        <field name="domain_force">
+            [(1,'=',1)]
+        </field>
+        <field name="groups"
+               eval="[(4,ref('timesheet_employee.timesheet_app_director'))]"/>
+    </record>
+
+    <record id="rule_requirement_employee" model="ir.rule">
+        <field name="name">Role Business Analyst Only Own Requirement</field>
+        <field name="model_id" ref="model_requirement_business_analyst"/>
+        <field name="domain_force">
+            [('user_id','=',user.id)]
+        </field>
+        <field name="groups" 
+               eval="[(4,ref('timesheet_employee.timesheet_app_ba'))]"/>
+    </record>
+
+    <record id="rule_requirement_director" model="ir.rule">
+        <field name="name">Director All Requirement</field>
+        <field name="model_id" ref="model_requirement_business_analyst"/>
+        <field name="domain_force">
+            [(1,'=',1)]
+        </field>
+        <field name="groups" 
+               eval="[(4,ref('timesheet_employee.timesheet_app_director'))]"/>
+    </record>
+
+    <record id="rule_myreport_employee" model="ir.rule">
+        <field name="name">Employee Only Own Report</field>
+        <field name="model_id" ref="model_timesheet_report"/>
+        <field name="domain_force">
+            [('user_id','=',user.id)]
+        </field>
+        <field name="groups"
+               eval="[(4,ref('timesheet_employee.timesheet_app_employee'))]"/>
+    </record>
+
+    <record id="rule_myreport_director" model="ir.rule">
+        <field name="name">Director Only Own Report</field>
+        <field name="model_id" ref="model_timesheet_report"/>
+        <field name="domain_force">
+            [('user_id','=',user.id)]
+        </field>
+        <field name="groups"
+               eval="[(4,ref('timesheet_employee.timesheet_app_director'))]"/>
+    </record>
+</odoo>

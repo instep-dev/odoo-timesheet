@@ -1,0 +1,128 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="dolist_employee_view_list" model="ir.ui.view">
+        <field name="name">dolist.employee.view.list</field>
+        <field name="model">dolist.employee</field>
+        <field name="arch" type="xml">
+            <list>
+                <field name="project_id"/>
+                <field name="name"/>
+                <field name="deadline_status"/>
+                <field name="tag_ids" widget="many2many_tags" options="{'color_field':'color'}"/>
+                <field name="priority" widget="priority"/>
+                <field name="stage_id"/>
+                <field name="stage_task"/>
+                <field name="user_id" widget="many2one_avatar_user"/>
+            </list>
+        </field>
+    </record>
+    <record id="dolist_employee_kanban_view" model="ir.ui.view">
+        <field name="name">dolist.employee.kanban.view</field>
+        <field name="model">dolist.employee</field>
+        <field name="arch" type="xml">
+            <kanban records_draggable="0" default_group_by="stage_id">
+                <field name="project_id"/>
+                <field name="name"/>
+                <field name="deadline_status"/>
+                <field name="tag_ids"/>
+                <field name="priority"/>
+                <field name="stage_task"/>
+                <field name="stage_id"/>
+                <field name="user_id"/>
+                <templates>
+                    <t t-name="card">
+                        <div class="oe_kanban_view_kanban">
+                            <div class="d-flex align-items-center justify-content-between">
+                                <field name="project_id"/>
+                                <field name="user_id" widget="many2one_avatar_user"/>
+                            </div>
+                            
+                            <div style="font-size:15px;">
+                                <strong>
+                                     <field name="name"/>
+                                </strong>
+                            </div>
+
+                            <field name="deadline_status" invisible="stage_task == '3'"/>
+
+                            <field name="tag_ids" widget="many2many_tags" options="{'color_field':'color'}"/>
+
+                            <div class="d-flex align-items-center justify-content-between">
+                                <field name="priority" widget="priority"/>
+                                <field name="stage_task"/>
+                            </div>
+                        </div>
+                    </t>
+                </templates>
+            </kanban>
+        </field>
+    </record>
+
+    <record id="dolist_employee_view_form" model="ir.ui.view">
+        <field name="name">dolist.employee.view.form</field>
+        <field name="model">dolist.employee</field>
+        <field name="arch" type="xml">
+            <form string="">
+                <sheet>
+                    <field name="can_edit" invisible="1"/>
+                    <field name="show_approve_button" invisible="1"/>
+                    <field name="show_cancel_button" invisible="1"/>
+                    <header>
+                        <button
+                            name="action_approve"
+                            string="Approve"
+                            type="object"
+                            class="btn-primary"
+                            invisible="not show_approve_button"/>
+                        <button
+                            name="action_cancel_approve"
+                            string="Cancel Approval"
+                            type="object"
+                            class="btn-secondary"
+                            invisible="not show_cancel_button"/>
+                        <field name="stage_id" widget="statusbar" readonly="1"/>
+                    </header>
+                    <div class="d-flex align-items-center justify-content-between">
+                            <h1 class="oe_title">
+                                <field name="name" placeholder="Task Title......" readonly="not can_edit"/>
+                            </h1>
+                            <field name="stage_task" readonly="not can_edit"/>
+                    </div>
+                    <group>
+                        <group>
+                            <field name="project_id" readonly="not can_edit"/>
+                            <field name="tag_ids" widget="many2many_tags" options="{'color_field':'color'}" optional="hide" readonly="not can_edit"/>
+                        </group>
+                        <group>
+                            <field name="deadline" readonly="not can_edit"/>
+                            <field name="priority" widget="priority" readonly="not can_edit"/>
+                        </group>
+                    </group>
+                    <notebook>
+                        <page string="Description">
+                            <field name="description" readonly="not can_edit"/>
+                        </page>
+                    </notebook>
+                </sheet>
+            </form>
+        </field>
+    </record>
+
+    <record id="dolist_employee_search" model="ir.ui.view">
+        <field name="name">dolist.employee.search</field>
+        <field name="model">dolist.employee</field>
+        <field name="arch" type="xml">
+            <search>
+                <field name="name"/>
+                <field name="project_id"/>
+                <field name="user_id"/>
+                <filter
+                    string="My Task"
+                    name="my_task"
+                    domain="[('user_id','=',uid)]"
+                />
+            </search>
+        </field>
+    </record>
+    
+</odoo>

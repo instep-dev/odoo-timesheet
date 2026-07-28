@@ -1,0 +1,32 @@
+<?xml version="1.0" encoding="utf-8"?>
+<odoo>
+    <record id="stage_new" model="project.stage">
+        <field name="name">New</field>
+        <field name="sequence">1</field>
+        <field name="is_close">False</field>
+    </record>
+
+    <record id="stage_review" model="project.stage">
+        <field name="name">In Review</field>
+        <field name="sequence">2</field>
+        <field name="is_close">False</field>
+    </record>
+
+    <record id="stage_progress" model="project.stage">
+        <field name="name">In Progress</field>
+        <field name="sequence">3</field>
+        <field name="is_close">False</field>
+    </record>
+
+    <record id="stage_done" model="project.stage">
+        <field name="name">Done</field>
+        <field name="sequence">4</field>
+        <field name="is_close">False</field>
+    </record>
+
+    <record id="stage_cancel" model="project.stage">
+        <field name="name">Cancel</field>
+        <field name="sequence">5</field>
+        <field name="is_close">True</field>
+    </record>
+</odoo>
